@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Кодировка и адаптивность для мобильных -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Блок title -->
+    <title>{% block title %}Book Tracker{% endblock %}</title>
+    <!-- Подключение Bootstrap 5.3 с CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Цветовая палитра -->
+    <style>
+        :root {
+            --vinous: #631C21;    /* Бордовый */
+            --coral: #CD4E65;     /* Коралловый */
+            --peach: #F1B89C;     /* Персиковый */
+            --cream: #FBF5F0;     /* Кремовый */
+            --light: #FFF3E9;     /* Светлый */
+            --pink: #D36A74;      /* Светло-розовый */
+        }
+
+        /* Фон страницы */
+        body {
+            background-color: var(--light);
+            color: #333;
+        }
+
+        /* Шапка сайта */
+        .navbar-brand, .navbar {
+            background-color: var(--vinous) !important;
+            color: white !important;
+        }
+        /* Цвет текста в шапке сайта */
+        .navbar-brand, .navbar-nav .nav-link, .navbar span {
+            color: white !important;
+        }
+        /* Кнопка войти/выйти с белой рамкой */
+        .navbar .btn-outline-light {
+            border-color: rgba(255,255,255,0.7);
+        }
+        /* Изменение цвета кнопки при наведении */
+        .navbar .btn-outline-light:hover {
+            background-color: white;
+            color: var(--vinous) !important;
+        }
+
+        /* Карточки */
+        .card {
+            background-color: var(--cream);
+            border: 1px solid rgba(99, 28, 33, 0.1);
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+        /* Эффект при наведении на карточку */
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(99, 28, 33, 0.1) !important;
+        }
+
+        /* Шапка карточек */
+        .card-header {
+            background-color: var(--cream) !important;
+            color: var(--vinous) !important;
+            border-bottom: 3px solid var(--coral) !important;
+            border-top-left-radius: 12px !important;
+            border-top-right-radius: 12px !important;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Кнопка "Добавить новую книгу" */
+        .btn-primary {
+            background-color: var(--vinous);
+            border-color: var(--vinous);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #4a1317;
+            border-color: #4a1317;
+        }
+
+        /* Кнопки форм "Добавить запись", "Сохранить цитату" */
+        .btn-success {
+            background-color: var(--pink);
+            border-color: var(--pink);
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #c0525d;
+            border-color: #c0525d;
+            color: white;
+        }
+
+        /* Кнопка "Редактировать" */
+        .btn-outline-primary {
+            color: var(--coral) !important;
+            border-color: var(--coral) !important;
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--coral) !important;
+            color: white !important;
+        }
+
+        /* Прогресс-бар */
+        .progress {
+            background-color: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+        }
+        .progress-bar {
+            background-color: var(--coral) !important;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Ссылки */
+        a {
+            color: var(--vinous);
+            text-decoration: none;
+        }
+        a:hover {
+            color: var(--coral);
+            text-decoration: underline;
+        }
+
+        /* Статусы */
+        .badge {
+            background-color: var(--coral) !important;
+            color: white !important;
+        }
+
+        /* Адаптация для мобильных телефонов */
+        /* Применение только при ширине экрана <= 768px */
+        @media (max-width: 768px) {
+
+            /* Уменьшение шрифта */
+            body {
+                font-size: 0.9rem;
+            }
+
+            /* Уменьшение заголовков */
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.3rem; }
+            .card-title { font-size: 1.2rem; }
+            .card-subtitle { font-size: 0.9rem; }
+
+            /* 3. Уменьшение отступов в карточках */
+            .card-body {
+                padding: 1rem;
+            }
+            .card-header {
+                padding: 0.75rem 1rem;
+            }
+
+            /* Шапка сайта */
+            .navbar {
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+            }
+            .navbar-brand {
+                font-size: 1.1rem;
+            }
+            .navbar span, .navbar .btn {
+                font-size: 0.85rem;
+            }
+
+            /* Кнопки */
+            .btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            .btn-sm {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.75rem;
+            }
+
+            /* Главная страница */
+            .d-flex.justify-content-between {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 0.5rem;
+            }
+            .d-flex.justify-content-between .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            /* Прогресс-бар */
+            .progress {
+                height: 16px;
+            }
+            .progress-bar {
+                font-size: 0.7rem;
+            }
+
+            /* Списки (История чтения, Цитаты) */
+            .list-group-item {
+                padding: 0.75rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            /* Выравнивание кнопок в истории чтения */
+            .list-group-item .btn-sm {
+                margin-bottom: 0.2rem;
+            }
+
+            /* Поля ввода формы */
+            .form-control, .form-select {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.6rem;
+            }
+            .form-label {
+                font-size: 0.85rem;
+                margin-bottom: 0.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигационная панель -->
+    <nav class="navbar navbar-expand-lg mb-4 shadow-sm">
+        <div class="container">
+            <!-- Логотип = ссылка на главную -->
+            <a class="navbar-brand fw-bold" href="{% url 'book_list' %}"> Book Tracker</a>
+            <div class="ms-auto">
+                <!-- Проверка авторизован ли пользователь -->
+                {% if user.is_authenticated %}
+                    <!-- Приветствие с именем пользователя -->
+                    <span class="me-3">Привет, <strong>{{ user.username }}</strong>!</span>
+                    <!-- Кнопка выхода -->
+                    <form action="{% url 'logout' %}" method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm rounded-pill px-3">Выйти</button>
+                    </form>
+                {% else %}
+                    <!-- Ссылка на страницу входа для неавторизованных -->
+                    <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm rounded-pill px-3">Войти</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Блок основного контента -->
+    <div class="container pb-5">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

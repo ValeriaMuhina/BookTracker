@@ -1,0 +1,36 @@
+<!-- Подключение base.html -->
+{% extends 'tracker/base.html' %}
+
+{% block title %}Удаление книги{% endblock %}
+
+{% block content %}
+<!-- Центрирование карточки подтверждения по горизонтали -->
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <!-- Шапка карточки с предупреждением -->
+            <div class="card-header">
+                Внимание!
+            </div>
+            <div class="card-body text-center py-4">
+                <h5 class="card-title mb-4">Вы уверены, что хотите удалить эту книгу?</h5>
+                <!-- Название и автор удаляемой книги -->
+                <p class="lead mb-4">
+                    <strong>{{ book.title }}</strong> — {{ book.author }}
+                </p>
+                <!-- Предупреждение о каскадном удалении связанных данных -->
+                <p class="text-muted mb-4">
+                    Вместе с книгой удалятся вся история чтения и все сохраненные цитаты. Это действие нельзя отменить.
+                </p>
+                <!-- Форма подтверждения удаления -->
+                <form method="post" class="d-flex justify-content-center gap-3 mt-4">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success px-4">Да, удалить</button>
+                    <!-- Ссылка-отмена возвращает на страницу книги без удаления -->
+                    <a href="{% url 'book_detail' book.pk %}" class="btn btn-secondary px-4">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

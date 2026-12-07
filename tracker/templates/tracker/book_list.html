@@ -1,0 +1,51 @@
+<!-- Подключение base.html -->
+{% extends 'tracker/base.html' %}
+
+{% block title %}Мои книги{% endblock %}
+
+{% block content %}
+<!-- Заголовок страницы и кнопка добавления книги -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Мои книги</h1>
+    <a href="{% url 'add_book' %}" class="btn btn-primary">+ Добавить новую книгу</a>
+</div>
+<!-- Если у пользователя есть книги, отображается сетка карточек -->
+{% if books %}
+    <div class="row">
+        <!-- Цикл по книгам пользователя -->
+        {% for book in books %}
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <!-- Название книги -->
+                        <h5 class="card-title">
+                            <a href="{% url 'book_detail' book.pk %}" class="text-decoration-none" style="color: var(--vinous); font-weight: bold;">
+                                {{ book.title }}
+                            </a>
+                        </h5>
+                        <!-- Автор книги -->
+                        <h6 class="card-subtitle mb-2 text-muted">{{ book.author }}</h6>
+                        <!-- Бейдж статуса -->
+                        <p class="card-text">
+                            <span class="badge" style="background-color: var(--coral); color: white;">
+                                {{ book.get_status_display }}
+                            </span>
+                        </p>
+                        <!-- Прогресс-бар -->
+                        <div class="progress mt-3">
+                            <div class="progress-bar" role="progressbar"
+                                 style="width: {{ book.get_progress_percent }}%;" 
+                                 aria-valuenow="{{ book.get_progress_percent }}" 
+                                 aria-valuemin="0" aria-valuemax="100">
+                                {{ book.get_progress_percent }}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">Список книг пуст. Самое время начать!</div>
+{% endif %}
+{% endblock %}

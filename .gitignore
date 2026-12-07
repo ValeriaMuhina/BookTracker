@@ -1,0 +1,13 @@
+# Виртуальное окружение
+venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Локальная база данных (ей не место на GitHub)
+db.sqlite3
+
+# Настройки IDE PyCharm
+.idea/

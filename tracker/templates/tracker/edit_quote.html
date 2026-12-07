@@ -1,0 +1,33 @@
+<!-- Подключение base.html -->
+{% extends 'tracker/base.html' %}
+
+{% block title %}Редактировать цитату{% endblock %}
+
+{% block content %}
+<!-- Центрирование карточки редактирования по горизонтали -->
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <!-- Шапка карточки с заголовком -->
+            <div class="card-header">
+                <strong>Редактировать цитату</strong>
+            </div>
+            <div class="card-body">
+                <!-- Название книги, к которой относится цитата -->
+                <h5 class="text-muted mb-4">Книга: {{ quote.book.title }}</h5>
+                <!-- Форма редактирования цитаты -->
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <!-- Кнопки сохранения и отмены -->
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                        <!-- Ссылка-отмена возвращает на страницу книги -->
+                        <a href="{% url 'book_detail' quote.book.pk %}" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

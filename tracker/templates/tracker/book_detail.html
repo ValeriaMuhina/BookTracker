@@ -1,0 +1,157 @@
+<!-- Подключение base.html -->
+{% extends 'tracker/base.html' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<!-- Двухколоночная сетка: слева данные книги, справа формы -->
+<div class="row">
+    <!-- Левая колонка: информация о книге, история чтения, цитаты -->
+    <div class="col-md-7 mb-4">
+        <!-- Карточка книги -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="card-title">{{ book.title }}</h2>
+                <h5 class="text-muted mb-3">{{ book.author }}</h5>
+                <!-- Основные данные книги -->
+                <p><strong>Всего страниц:</strong> {{ book.total_pages }}</p>
+                <p><strong>Статус:</strong> <span class="badge bg-secondary">{{ book.get_status_display }}</span></p>
+                <!-- Прогресс-бар -->
+                <div class="progress mb-3" style="height: 30px;">
+                    <div class="progress-bar" role="progressbar"
+                         style="width: {{ book.get_progress_percent }}%;">
+                        {{ book.get_progress_percent }}%
+                    </div>
+                </div>
+
+                <hr>
+                <!-- Кнопки редактирования и удаления книги -->
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'edit_book' book.pk %}" class="btn btn-outline-primary btn-sm">Редактировать</a>
+                    <a href="{% url 'delete_book' book.pk %}" class="btn btn-outline-danger btn-sm">Удалить книгу</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка истории чтения -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>История чтения</strong></div>
+            <ul class="list-group list-group-flush">
+                <!-- Цикл по записям о чтении -->
+                {% for log in reading_logs %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>{{ log.date|date:"d.m.Y H:i" }} — прочитано <strong>{{ log.pages_read }}</strong> стр.</span>
+                        <span>
+                            <!-- Ссылка на редактирование записи -->
+                            <a href="{% url 'edit_reading_log' log.pk %}" class="btn btn-sm btn-outline-secondary">Ред.</a>
+                            <!-- Удаление через POST-форму -->
+                            <form action="{% url 'delete_reading_log' log.pk %}" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                            </form>
+                        </span>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-muted">Пока нет записей.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Карточка цитат -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Цитаты</strong></div>
+            <ul class="list-group list-group-flush">
+                <!-- Цикл по цитатам -->
+                {% for quote in quotes %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <em>"{{ quote.text }}"</em><br>
+                                <small class="text-muted">Стр. {{ quote.page_number }}</small>
+                            </div>
+                            <span>
+                                <!-- Ссылка на редактирование цитаты -->
+                                <a href="{% url 'edit_quote' quote.pk %}" class="btn btn-sm btn-outline-secondary">Ред.</a>
+                                <!-- Удаление через POST-форму -->
+                                <form action="{% url 'delete_quote' quote.pk %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                                </form>
+                            </span>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-muted">Пока нет цитат.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Кнопка возврата на главную -->
+        <a href="{% url 'book_list' %}" class="btn btn-secondary">← Вернуться к списку книг</a>
+    </div>
+
+    <!-- Правая колонка: формы добавления -->
+    <div class="col-md-5">
+        <!-- Форма добавления записи о чтении -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Внести прочитанные страницы</strong></div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ reading_form.as_p }}
+                    </div>
+                    <!-- Скрытый маркер -->
+                    <input type="hidden" name="add_reading" value="1">
+                    <button type="submit" class="btn btn-success w-100">Добавить запись</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Форма добавления цитаты -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Добавить цитату</strong></div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ quote_form.as_p }}
+                    </div>
+                    <!-- Скрытый маркер -->
+                    <input type="hidden" name="add_quote" value="1">
+                    <button type="submit" class="btn btn-success w-100">Сохранить цитату</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Локальный CSS для полей -->
+<style>
+    /* Каждый параграф поля: отступ снизу, подпись над полем */
+    .card-body form p {
+        margin-bottom: 1rem;
+        display: flex;
+        flex-direction: column;
+    }
+    /* Поля ввода */
+    .card-body form input[type="text"],
+    .card-body form input[type="number"],
+    .card-body form textarea {
+        width: 100% !important;
+        display: block;
+        padding: 0.375rem 0.75rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #212529;
+        background-color: #fff;
+        border: 1px solid #ced4da;
+        border-radius: 0.375rem;
+    }
+    /* Подписи полей */
+    .card-body form label {
+        font-weight: bold;
+        margin-bottom: 0.3rem;
+    }
+</style>
+{% endblock %}
